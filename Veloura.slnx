@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Veloura/Veloura.vcxproj" Id="ac15c913-fab0-4339-816a-a3dcd65bae53" />
+</Solution>
