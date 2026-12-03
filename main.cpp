@@ -1,141 +1,26 @@
 #include <iostream>
-#include <fstream>
-#include <cstdio>
+#include "product.h"
+
 using namespace std;
 
-struct Student {
-    int id;
-    char name[40];
-    float gpa;
-};
-
-// 1. Add New Student & Append
-void addStudent() {
-    ofstream out("students.dat", ios::binary | ios::app);
-    Student s;
-
-    cout << "Enter ID: ";
-    cin >> s.id;
-    cout << "Enter Name: ";
-    cin >> s.name;
-    cout << "Enter GPA: ";
-    cin >> s.gpa;
-
-    out.write((char*)&s, sizeof(s));
-    out.close();
-    cout << "Saved!\n";
-}
-
-// 2. Display All Students
-void displayAll() {
-    ifstream in("students.dat", ios::binary);
-    Student s;
-
-    cout << "\n--- All Students ---\n";
-    while (in.read((char*)&s, sizeof(s))) {
-        cout << "ID: " << s.id << " | Name: " << s.name << " | GPA: " << s.gpa << endl;
-    }
-    in.close();
-}
-
-// 3. Search by ID
-void searchStudent() {
-    ifstream in("students.dat", ios::binary);
-    Student s;
-    int id;
-    bool found = false;
-
-    cout << "Enter ID to search: ";
-    cin >> id;
-
-    while (in.read((char*)&s, sizeof(s))) {
-        if (s.id == id) {
-            cout << "Found -> ID: " << s.id << ", Name: " << s.name << ", GPA: " << s.gpa << endl;
-            found = true;
-            break;
-        }
-    }
-    if (!found) cout << "Not found!\n";
-    in.close();
-}
-
-// 4. Update Student
-void updateStudent() {
-    fstream file("students.dat", ios::binary | ios::in | ios::out);
-    Student s;
-    int id;
-    bool found = false;
-
-    cout << "Enter ID to update: ";
-    cin >> id;
-
-    while (file.read((char*)&s, sizeof(s))) {
-        if (s.id == id) {
-            cout << "Enter new Name: ";
-            cin >> s.name;
-            cout << "Enter new GPA: ";
-            cin >> s.gpa;
-
-            file.seekp(-(int)sizeof(s), ios::cur);
-            file.write((char*)&s, sizeof(s));
-            found = true;
-            cout << "Updated!\n";
-            break;
-        }
-    }
-    if (!found) cout << "Not found!\n";
-    file.close();
-}
-
-// 5. Delete Student
-void deleteStudent() {
-    ifstream in("students.dat", ios::binary);
-    ofstream temp("temp.dat", ios::binary);
-    Student s;
-    int id;
-    bool found = false;
-
-    cout << "Enter ID to delete: ";
-    cin >> id;
-
-    while (in.read((char*)&s, sizeof(s))) {
-        if (s.id == id) {
-            found = true;
-        } else {
-            temp.write((char*)&s, sizeof(s));
-        }
-    }
-
-    in.close();
-    temp.close();
-
-    remove("students.dat");
-    rename("temp.dat", "students.dat");
-
-    if (found) cout << "Deleted!\n";
-    else cout << "Not found!\n";
-}
-
 int main() {
-    int choice;
+    Product p1("Cappuccino", 90.0);
+    Product p2("Latte", 85.0);
+    Product p3("Croissant", 55.0);
 
-    do {
-        cout << "\n1. Add / Append Student\n";
-        cout << "2. Display All Students\n";
-        cout << "3. Search by ID\n";
-        cout << "4. Update Student\n";
-        cout << "5. Delete Student\n";
-        cout << "0. Exit\n";
-        cout << "Choice: ";
-        cin >> choice;
+    cout << "--- Initial Products ---\n";
+    p1.displayDetails();
+    p2.displayDetails();
+    p3.displayDetails();
 
-        if (choice == 1) addStudent();
-        else if (choice == 2) displayAll();
-        else if (choice == 3) searchStudent();
-        else if (choice == 4) updateStudent();
-        else if (choice == 5) deleteStudent();
+    p2.setPrice(95.0);
+    p3.setName("Butter Croissant");
 
-    } while (choice != 0);
+    cout << "\n--- After Using Setters & Getters ---\n";
+    cout << "Updated Latte Price: " << p2.getPrice() << " EGP\n";
+    cout << "Updated Croissant Name: " << p3.getName() << endl;
+    p2.displayDetails();
+    p3.displayDetails();
 
     return 0;
-}
+} 
