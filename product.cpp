@@ -1,7 +1,7 @@
 #include "product.h"
 
 Product::Product(string n, double p) {
-    name = n;
+    setName(n);
     setPrice(p);
 }
 
@@ -22,7 +22,7 @@ void Product::setName(string n) {
 }
 
 void Product::setPrice(double p) {
-    if (p >= 0) {
+    if (p > 0) {
         price = p;
     } else {
         price = 0;
