@@ -11,7 +11,7 @@ private:
 
 public:
     Product(string n, double p);
-    ~Product();
+   virtual ~Product();
 
     string getName() const;
     double getPrice() const;
@@ -19,5 +19,5 @@ public:
     void setName(string n);
     void setPrice(double p);
 
-    void displayDetails() const;
+  virtual void displayDetails() const;
 };

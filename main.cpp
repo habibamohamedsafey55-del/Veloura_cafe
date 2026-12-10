@@ -6,6 +6,9 @@
 #include "Person.h"
 #include "Menu.h"
 #include "Order.h"
+#include "Drink.h"
+#include "Food.h"
+#include "customer.h"
 
 using namespace std;
 
@@ -26,12 +29,54 @@ void createOrder(Menu& menu, Order& order) {
 
         if (selectedProduct != nullptr) {
 
-            order.addItem(selectedProduct);
+            Drink* selectedDrink = dynamic_cast<Drink*>(selectedProduct);
 
-            cout << selectedProduct->getName()
-                << " selected successfully!\n";
+            if (selectedDrink != nullptr) {
 
+                selectedDrink->displaySizes();
+
+                int sizeChoice;
+
+                cout << "\nChoose size: ";
+                cin >> sizeChoice;
+
+                while (sizeChoice < 1 || sizeChoice > 3) {
+                    cout << "Invalid size! Choose 1, 2, or 3: ";
+                    cin >> sizeChoice;
+                }
+
+                string size;
+
+                if (sizeChoice == 1)
+                    size = "Small";
+                else if (sizeChoice == 2)
+                    size = "Medium";
+                else
+                    size = "Large";
+
+                double finalPrice = selectedDrink->getPriceForSize(sizeChoice);
+
+                if (order.addItem(selectedProduct, size, finalPrice)) {
+                    cout << selectedProduct->getName()
+                        << " (" << size << ") selected successfully!\n";
+                }
+                else {
+                    cout << "Order is full!\n";
+                }
+            }
+
+            else {
+
+                if (order.addItem(selectedProduct)) {
+                    cout << selectedProduct->getName()
+                        << " selected successfully!\n";
+                }
+                else {
+                    cout << "Order is full!\n";
+                }
+            }
         }
+
         else {
             cout << "Invalid product number!\n";
         }
@@ -41,7 +86,6 @@ void createOrder(Menu& menu, Order& order) {
 
     } while (choice == 'Y' || choice == 'y');
 }
-
 
 // Function to compare prices
 void comparePrices(Menu& menu) {
@@ -87,22 +131,33 @@ void comparePrices(Menu& menu) {
 
 int main() {
 
-    // 1. Create Products
+  // 1. Create Products
 
-    Product p1("Cappuccino", 80);
-    Product p2("Latte", 90);
-    Product p3("Americano", 65);
-    Product p4("Mocha", 100);
-    Product p5("Iced Coffee", 85);
+// Drinks
+Drink p1("Cappuccino", 60, 80, 100);
+Drink p2("Latte", 65, 85, 105);
+Drink p3("Americano", 50, 65, 80);
+Drink p4("Mocha", 75, 95, 115);
+Drink p5("Iced Coffee", 65, 85, 105);
 
-    Product p6("Croissant", 55);
-    Product p7("Muffin", 45);
-    Product p8("Donut", 40);
-    Product p9("Cheesecake", 95);
+// Bakery
+Food p6("Croissant", 55, "Bakery");
+Food p7("Muffin", 50, "Bakery");
+Food p8("Donut", 45, "Bakery");
+Food p9("Cheesecake", 110, "Cake");
+Food p13("Chocolate Cake", 100, "Cake");
+Food p14("Red Velvet Cake", 115, "Cake");
+Food p15("Brownies", 65, "Bakery");
+Food p16("Cookies", 35, "Bakery");
+Food p17("Cinnamon Roll", 70, "Bakery");
+Food p18("Chicken Sandwich", 95, "Sandwich");
+Food p19("Club Sandwich", 125, "Sandwich");
+Food p20("Turkey Sandwich", 110, "Sandwich");
 
-    Product p10("Cappuccino + Croissant", 120);
-    Product p11("Latte + Muffin", 125);
-    Product p12("Americano + Donut", 95);
+// Combos
+Product p10("Cappuccino + Croissant", 125);
+Product p11("Latte + Muffin", 130);
+Product p12("Americano + Donut", 100);
 
 
     // 2. Create Menus
@@ -111,20 +166,29 @@ int main() {
     Menu bakery;
     Menu combos;
 
-    drinks.addProduct(&p1);
-    drinks.addProduct(&p2);
-    drinks.addProduct(&p3);
-    drinks.addProduct(&p4);
-    drinks.addProduct(&p5);
+drinks.addProduct(&p1);
+drinks.addProduct(&p2);
+drinks.addProduct(&p3);
+drinks.addProduct(&p4);
+drinks.addProduct(&p5);
 
-    bakery.addProduct(&p6);
-    bakery.addProduct(&p7);
-    bakery.addProduct(&p8);
-    bakery.addProduct(&p9);
+bakery.addProduct(&p6);
+bakery.addProduct(&p7);
+bakery.addProduct(&p8);
+bakery.addProduct(&p9);
+bakery.addProduct(&p13);
+bakery.addProduct(&p14);
+bakery.addProduct(&p15);
+bakery.addProduct(&p16);
+bakery.addProduct(&p17);
+bakery.addProduct(&p18);
+bakery.addProduct(&p19);
+bakery.addProduct(&p20);
 
-    combos.addProduct(&p10);
-    combos.addProduct(&p11);
-    combos.addProduct(&p12);
+ 
+combos.addProduct(&p10);
+combos.addProduct(&p11);
+combos.addProduct(&p12);
 
 
     // 3. Create Customer and Order
